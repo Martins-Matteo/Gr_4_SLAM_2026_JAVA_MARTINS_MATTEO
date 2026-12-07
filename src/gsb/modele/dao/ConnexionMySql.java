@@ -18,11 +18,13 @@ import java.sql.ResultSet;
  */
 public class ConnexionMySql { // DAO = Data Access Object
 
-	// paramètres de connexion : à adapter si la base est installée sur un autre serveur
+	// paramètres de connexion : la base GSB est sur le serveur LAMP (VM Debian VirtualBox).
+	// La VM est en NAT : VirtualBox redirige le port 3307 du poste vers le port 3306 (MariaDB) de la VM.
+	// Pour revenir à la base locale de WAMP : "jdbc:mysql://localhost:3306/GSB", "root", "".
 	// (nom de base en majuscules, comme dans GSB.sql : un serveur Linux distingue gsb et GSB)
-	private static final String URL  = "jdbc:mysql://localhost:3306/GSB";
-	private static final String USER = "root";
-	private static final String MDP  = "";
+	private static final String URL  = "jdbc:mysql://127.0.0.1:3307/GSB";
+	private static final String USER = "gsb_java";
+	private static final String MDP  = "GsbJava2026";
 
 	static Connection cnx;
 
